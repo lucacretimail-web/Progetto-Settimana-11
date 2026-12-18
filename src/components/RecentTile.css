@@ -1,0 +1,65 @@
+/* Griglia dei recenti: riquadri larghi almeno 16 rem, quanti ne stanno */
+.recent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Riquadro: copertina, titolo in grassetto e play a destra, su fondo elevato */
+.recent-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  overflow: hidden;
+  padding-inline-end: var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--color-elevated);
+  transition: background-color var(--duration-fast);
+
+  &:hover {
+    background: var(--color-elevated-hover);
+  }
+
+  img {
+    flex-shrink: 0;
+  }
+
+  /* Titolo: prende lo spazio libero, su una riga sola */
+  .recent-tile__title {
+    flex: 1;
+    min-width: 0;
+    font-weight: 700;
+  }
+
+  /* Play: compare al passaggio o al focus; il suo ::after copre tutto il riquadro, così il clic vale ovunque */
+  .recent-tile__play {
+    flex-shrink: 0;
+    width: var(--size-control-sm);
+    height: var(--size-control-sm);
+    font-size: var(--text-base);
+    box-shadow: none;
+    opacity: 0;
+    transition:
+      opacity var(--duration-fast),
+      background-color var(--duration-fast);
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      content: '';
+    }
+
+    .recent-tile:hover &,
+    .recent-tile:focus-within & {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      opacity: 1;
+    }
+  }
+}

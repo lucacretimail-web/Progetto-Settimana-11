@@ -1,0 +1,6 @@
+/* LikedBadge: pillola verde col numero nero, nella sidebar e nella barra mobile */
+.liked-badge {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-variant-numeric: tabular-nums;
+}

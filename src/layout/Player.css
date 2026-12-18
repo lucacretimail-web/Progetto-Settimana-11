@@ -1,0 +1,230 @@
+/* Player: sulla cornice nera, sotto i pannelli, come in Spotify; sotto i 936 px diventa compatto */
+.player {
+  grid-area: player;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 72px;
+  padding-inline: var(--space-2);
+
+  /* Compatto: la barra di avanzamento sul bordo alto, sotto il brano e i tre comandi principali */
+  @media (width < 936px) {
+    grid-template:
+      'progress progress' auto
+      'track controls' 64px / minmax(0, 1fr) auto;
+    gap: 0 var(--space-2);
+  }
+
+  /* Brano: copertina, titolo, artista, messaggio e cuore */
+  .player__track {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+
+    @media (width < 936px) {
+      grid-area: track;
+    }
+
+    /* Copertina: 56 px, 48 nel player compatto */
+    .player__cover {
+      flex-shrink: 0;
+      border-radius: var(--radius-small);
+
+      @media (width < 936px) {
+        width: 48px;
+        height: 48px;
+      }
+    }
+
+    /* Nomi: titolo e artista su una riga ciascuno, poi il messaggio */
+    .player__names {
+      display: grid;
+      min-width: 0;
+
+      .player__title {
+        font-size: var(--text-sm);
+        font-weight: 600;
+      }
+
+      .player__artist {
+        color: var(--color-text-subdued);
+        font-size: var(--text-xs);
+      }
+
+      /* Messaggio: vuoto non occupa spazio, ma la regione resta lì e lo annuncia quando arriva */
+      .player__notice {
+        margin: 0;
+        color: var(--color-negative);
+        font-size: var(--text-xs);
+      }
+    }
+
+    /* Il cuore resta fuori dal player compatto, che tiene solo i comandi principali */
+    .icon-button {
+      flex-shrink: 0;
+
+      @media (width < 936px) {
+        display: none;
+      }
+    }
+  }
+
+  /* Centro: i comandi sopra, il tempo sotto; nel player compatto i due pezzi vanno nelle loro zone della griglia */
+  .player__center {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-1);
+
+    @media (width < 936px) {
+      display: contents;
+    }
+
+    /* Comandi: casuale, precedente, play, successivo, ripeti */
+    .player__controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+
+      @media (width < 936px) {
+        grid-area: controls;
+        gap: var(--space-1);
+      }
+
+      /* Casuale e ripeti: accesi hanno il puntino sotto, così il verde non è l'unico segnale; nel player compatto non ci sono */
+      .player__toggle {
+        position: relative;
+
+        @media (width < 936px) {
+          display: none;
+        }
+
+        &[aria-pressed='true']::after {
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          width: 4px;
+          height: 4px;
+          border-radius: 50%;
+          background: currentColor;
+          content: '';
+          translate: -50% 0;
+        }
+      }
+
+      /* Play e pausa: il cerchio bianco di Spotify, grande quanto i pulsanti a icona */
+      .player__play {
+        display: grid;
+        place-items: center;
+        width: var(--size-control-sm);
+        height: var(--size-control-sm);
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--color-text);
+        font-size: var(--text-xl);
+        line-height: 1;
+        transition: scale var(--duration-fast);
+
+        &:hover:not(:disabled) {
+          scale: 1.04;
+        }
+
+        &:disabled {
+          opacity: 0.4;
+        }
+      }
+    }
+
+    /* Avanzamento: tempo trascorso, barra e durata; nel player compatto solo la barra, in cima */
+    .player__progress {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      width: 100%;
+
+      @media (width < 936px) {
+        grid-area: progress;
+      }
+
+      .player__time {
+        min-width: 2.5rem;
+        color: var(--color-text-subdued);
+        font-size: var(--text-xs);
+        font-variant-numeric: tabular-nums;
+
+        @media (width < 936px) {
+          display: none;
+        }
+
+        &:first-child {
+          text-align: end;
+        }
+      }
+    }
+  }
+
+  /* Volume: a destra; sul telefono lo fanno i tasti del dispositivo */
+  .player__volume {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+
+    @media (width < 936px) {
+      display: none;
+    }
+
+    .player__range {
+      max-width: 8rem;
+    }
+  }
+
+  /* Cursori, dell'avanzamento e del volume: linea di 4 px dentro un bersaglio alto 24; piena di bianco, verde e col pallino al passaggio o al focus */
+  .player__range {
+    --fill-color: var(--color-text);
+    width: 100%;
+    height: 24px;
+    margin: 0;
+    background: linear-gradient(to right, var(--fill-color) var(--fill), var(--color-border) var(--fill)) center / 100% 4px
+      no-repeat;
+    cursor: pointer;
+    appearance: none;
+
+    &::-webkit-slider-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--color-text);
+      opacity: 0;
+      appearance: none;
+    }
+
+    &::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--color-text);
+      opacity: 0;
+    }
+
+    &:hover:not(:disabled),
+    &:focus-visible {
+      --fill-color: var(--color-accent);
+
+      &::-webkit-slider-thumb {
+        opacity: 1;
+      }
+
+      &::-moz-range-thumb {
+        opacity: 1;
+      }
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+}

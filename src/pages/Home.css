@@ -1,0 +1,7 @@
+/* Home: le sezioni, staccate fra loro */
+.home {
+  /* Sezione: titolo e griglia delle card */
+  .home__section {
+    margin-bottom: var(--space-6);
+  }
+}

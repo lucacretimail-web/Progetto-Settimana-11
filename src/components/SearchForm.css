@@ -1,0 +1,57 @@
+/* SearchForm: pillola con la lente a sinistra; il bordo tiene il contrasto di 3:1 col pannello (WCAG 1.4.11) */
+.search-form {
+  display: flex;
+  align-items: center;
+  min-height: var(--size-control);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-elevated);
+  transition: border-color var(--duration-fast);
+
+  &:hover {
+    border-color: var(--color-text-subdued);
+  }
+
+  /* Focus del campo sulla pillola intera; la lente ha il suo, all'interno */
+  &:has(.search-form__input:focus) {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+  }
+
+  /* Lente: è anche il pulsante d'invio */
+  .search-form__submit {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--color-text-subdued);
+
+    &:hover {
+      color: var(--color-text);
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+
+  /* Campo: senza fondo, bordo e anello di Bootstrap, che stanno sulla pillola */
+  .search-form__input {
+    padding-inline: 0 var(--space-4);
+    border: 0;
+    background: none;
+    color: var(--color-text);
+
+    &:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    &::placeholder {
+      color: var(--color-text-subdued);
+    }
+  }
+}

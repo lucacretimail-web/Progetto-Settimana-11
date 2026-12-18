@@ -1,111 +1,228 @@
+/* Indice: design system (token del tema scuro, poi del chiaro, e Bootstrap collegato), basi, titoli, link, focus, pulsanti (pillola, play, testo, icona), finestre */
+
+/* Design system: colori del tema scuro (quelli di Spotify), font, scala, spazi, raggi, comandi e durate; contrasti in docs/Design system.md */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --color-frame: #000000;
+  --color-base: #121212;
+  --color-highlight: #1f1f1f;
+  --color-elevated: #2a2a2a;
+  --color-elevated-hover: #3e3e3e;
+  --color-text: #ffffff;
+  --color-text-subdued: #b3b3b3;
+  --color-border: #7c7c7c;
+  --color-accent: #1ed760;
+  --color-accent-hover: #3be477;
+  /* Il verde come testo o icona: nel tema scuro è l'accento stesso, nel chiaro un verde più scuro */
+  --color-accent-text: var(--color-accent);
+  --color-on-accent: #000000;
+  --color-negative: #f3727f;
+  /* Testate: le tinte fisse delle viste, il riquadro dei Preferiti e il testo sopra le foto, bianco in tutti e due i temi */
+  --color-tint-liked: #5038a0;
+  --color-tint-album: #535353;
+  --color-liked-from: #450af5;
+  --color-liked-to: #c4efd9;
+  --color-on-image: #ffffff;
+  --color-photo-backdrop: #000000;
+  --font-family: 'Figtree Variable', system-ui, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.5rem;
+  --text-xl: 2rem;
+  --text-display: clamp(2rem, 7vw, 6rem);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --radius-small: 4px;
+  --radius-card: 6px;
+  --radius-panel: 8px;
+  --radius-pill: 500px;
+  /* Comandi: i tondi piccoli (icone, play del player e dei riquadri) e quelli grandi (pillole, ricerca, play verde) */
+  --size-control-sm: 32px;
+  --size-control: 48px;
+  --duration-fast: 200ms;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Bootstrap collegato ai token: form, modal e navbar prendono i colori dell'app */
+  --bs-body-font-family: var(--font-family);
+  --bs-body-bg: var(--color-frame);
+  --bs-body-color: var(--color-text);
+  --bs-secondary-color: var(--color-text-subdued);
+  --bs-border-color: var(--color-border);
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Tema chiaro (extra): solo i colori cambiano; il verde di Spotify resta come fondo, e come testo o icona diventa più scuro */
+  &[data-bs-theme='light'] {
+    --color-frame: #f3f3f3;
+    --color-base: #ffffff;
+    --color-highlight: #f3f3f3;
+    --color-elevated: #e8e8e8;
+    --color-elevated-hover: #dcdcdc;
+    --color-text: #121212;
+    --color-text-subdued: #5e5e5e;
+    --color-border: #878787;
+    --color-accent-text: #117a37;
+    --color-negative: #c8303f;
+    --color-tint-liked: #c4b5e8;
+    --color-tint-album: #b8b8b8;
+  }
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  /* Movimento ridotto: tutte le transizioni usano --duration-fast, che qui va a zero */
+  @media (prefers-reduced-motion: reduce) {
+    --duration-fast: 0s;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
+/* Basi: la pagina intera è l'app, che decide da sola cosa scorre */
+html,
+body,
 #root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  height: 100%;
 }
 
 body {
-  margin: 0;
+  -webkit-font-smoothing: antialiased;
 }
 
+/* Titoli: grassetti e stretti come in Spotify; h1 delle viste senza testata, h2 delle sezioni */
 h1,
 h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+  margin-bottom: var(--space-5);
+  font-size: var(--text-xl);
 }
+
 h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+  font-size: var(--text-lg);
+}
+
+/* Link nel colore del contesto, sottolineati solo al passaggio, come in Spotify */
+a {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
   }
 }
-p {
-  margin: 0;
+
+/* Focus: contorno nel colore del testo, visibile su ogni fondo; via l'anello azzurro di Bootstrap */
+:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+  box-shadow: none;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
+/* Pulsante a pillola: fondo del testo e scritta del fondo, come i pulsanti bianchi di Spotify; per link e button */
+.pill-button {
   display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-control);
+  padding: var(--space-2) var(--space-6);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-text);
+  color: var(--color-base);
+  font-weight: 700;
+  transition: scale var(--duration-fast);
+
+  &:hover {
+    scale: 1.04;
+    text-decoration: none;
+  }
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* Pulsante play: il cerchio verde con l'icona nera; nelle testate più grande, da 56 px */
+.play-button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--size-control);
+  height: var(--size-control);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--text-lg);
+  box-shadow: 0 8px 8px rgb(0 0 0 / 0.3);
+  transition:
+    background-color var(--duration-fast),
+    scale var(--duration-fast);
+
+  &:hover {
+    background: var(--color-accent-hover);
+    scale: 1.04;
+  }
+
+  &.play-button--large {
+    width: 56px;
+    height: 56px;
+    font-size: var(--text-xl);
+  }
+}
+
+/* Pulsante di testo: grigio, bianco al passaggio, con l'icona accanto («Svuota», «Annulla») */
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-control-sm);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-subdued);
+  font-weight: 700;
+  transition: color var(--duration-fast);
+
+  &:hover {
+    color: var(--color-text);
+  }
+}
+
+/* Pulsante a icona: tondo piccolo; acceso (aria-pressed) diventa verde, come il cuore salvato */
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--size-control-sm);
+  height: var(--size-control-sm);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-text-subdued);
+  font-size: var(--text-base);
+  transition:
+    color var(--duration-fast),
+    scale var(--duration-fast);
+
+  &:hover:not(:disabled) {
+    color: var(--color-text);
+    scale: 1.04;
+  }
+
+  &[aria-pressed='true'] {
+    color: var(--color-accent-text);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+  }
+}
+
+/* Finestre di react-bootstrap: pannello elevato con gli angoli dei pannelli */
+.modal {
+  --bs-modal-bg: var(--color-elevated);
+  --bs-modal-border-width: 0;
+  --bs-modal-border-radius: var(--radius-panel);
+  --bs-modal-header-border-width: 0;
+  --bs-modal-footer-border-width: 0;
+  --bs-modal-footer-gap: var(--space-5);
 }

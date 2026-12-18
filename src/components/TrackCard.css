@@ -1,0 +1,87 @@
+/* Griglia delle card, in Home e Risultati: quante ne stanno, come Spotify */
+.track-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: var(--space-2);
+}
+
+/* Card: si illumina al passaggio, come in Spotify */
+.track-card {
+  min-width: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  transition: background-color var(--duration-fast);
+
+  &:hover {
+    background: var(--color-highlight);
+  }
+
+  /* Copertina quadrata, che riempie la card, col play verde in basso a destra */
+  .track-card__cover {
+    position: relative;
+    margin-bottom: var(--space-2);
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-card);
+    }
+
+    /* Play: sale di 8 px e compare al passaggio o al focus; senza mouse resta sempre visibile */
+    .track-card__play {
+      position: absolute;
+      right: var(--space-2);
+      bottom: var(--space-2);
+      opacity: 0;
+      translate: 0 var(--space-2);
+      transition:
+        opacity var(--duration-fast),
+        translate var(--duration-fast),
+        background-color var(--duration-fast),
+        scale var(--duration-fast);
+
+      .track-card:hover &,
+      .track-card:focus-within & {
+        opacity: 1;
+        translate: none;
+      }
+
+      @media (hover: none) {
+        opacity: 1;
+        translate: none;
+      }
+    }
+  }
+
+  /* Titolo: senza il margine di h3; tagliato come artista e album (text-truncate), intero nell'attributo title */
+  .track-card__title {
+    margin: 0;
+    font-size: var(--text-base);
+    font-weight: 600;
+  }
+
+  /* Riga sotto il titolo: l'artista a sinistra, il cuore a destra */
+  .track-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+
+    .track-card__artist {
+      color: var(--color-text-subdued);
+      font-size: var(--text-sm);
+    }
+
+    .icon-button {
+      flex-shrink: 0;
+    }
+  }
+
+  /* Album: la riga più piccola, sotto l'artista */
+  .track-card__album {
+    display: block;
+    color: var(--color-text-subdued);
+    font-size: var(--text-xs);
+  }
+}

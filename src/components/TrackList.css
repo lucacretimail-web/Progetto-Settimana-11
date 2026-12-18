@@ -1,0 +1,126 @@
+/* TrackList: righe senza bordi che si illuminano al passaggio, come in Spotify */
+.track-list {
+  width: 100%;
+  table-layout: fixed;
+  color: var(--color-text-subdued);
+  font-size: var(--text-sm);
+
+  /* Intestazione: piccola, grigia, con la riga sotto */
+  th {
+    padding: var(--space-2);
+    border-bottom: 1px solid var(--color-elevated);
+    font-weight: 400;
+  }
+
+  /* Righe: fondo elevato al passaggio, angoli arrotondati sui capi */
+  tbody tr {
+    transition: background-color var(--duration-fast);
+
+    &:hover {
+      background: var(--color-elevated);
+    }
+
+    td {
+      padding: var(--space-2);
+
+      &:first-child {
+        border-radius: var(--radius-small) 0 0 var(--radius-small);
+      }
+
+      &:last-child {
+        border-radius: 0 var(--radius-small) var(--radius-small) 0;
+      }
+    }
+  }
+
+  /* Numero: colonna stretta, cifre allineate; al passaggio o al focus il numero lascia il posto al play, come in Spotify */
+  .track-list__number {
+    position: relative;
+    width: 3rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+
+    .track-list__index {
+      .is-current & {
+        color: var(--color-accent-text);
+      }
+
+      tr:hover &,
+      tr:focus-within & {
+        visibility: hidden;
+      }
+
+      @media (hover: none) {
+        visibility: hidden;
+      }
+    }
+
+    /* Play: il triangolo bianco sopra il numero; senza mouse resta sempre visibile */
+    .track-list__play {
+      position: absolute;
+      inset: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--color-text);
+      font-size: var(--text-lg);
+      opacity: 0;
+
+      tr:hover &,
+      tr:focus-within & {
+        opacity: 1;
+      }
+
+      @media (hover: none) {
+        opacity: 1;
+      }
+    }
+  }
+
+  /* Brano: copertina piccola, titolo e artista uno sotto l'altro */
+  .track-list__track {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+
+    img {
+      flex-shrink: 0;
+      border-radius: var(--radius-small);
+    }
+
+    /* Nomi: titolo e artista su una riga ciascuno; il titolo del brano corrente è verde */
+    .track-list__names {
+      display: grid;
+      min-width: 0;
+
+      .track-list__title {
+        color: var(--color-text);
+        font-size: var(--text-base);
+
+        .is-current & {
+          color: var(--color-accent-text);
+        }
+      }
+    }
+  }
+
+  /* Album: una riga sola; sotto i 936 px la colonna sparisce */
+  .track-list__album {
+    @media (width < 936px) {
+      display: none;
+    }
+  }
+
+  /* Fine riga: il cuore e la durata, a destra */
+  .track-list__end {
+    width: 7rem;
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    .icon-button {
+      margin-inline-end: var(--space-3);
+    }
+  }
+}

@@ -1,0 +1,43 @@
+/* Layout: pannelli staccati di 8 px sulla cornice nera; la pagina non scorre, scorre solo il contenuto */
+.layout {
+  display: grid;
+  grid-template:
+    'sidebar main' 1fr
+    'player player' auto / 280px 1fr;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-2);
+  background: var(--color-frame);
+
+  /* Sotto i 936 px: barra in alto, contenuto a tutta larghezza, player in fondo, senza spazi fra le zone */
+  @media (width < 936px) {
+    grid-template:
+      'top' auto
+      'main' 1fr
+      'player' auto / 1fr;
+    gap: 0;
+    padding: 0;
+  }
+
+  /* Contenuto: il pannello che scorre */
+  .layout__main {
+    grid-area: main;
+    overflow-y: auto;
+    border-radius: var(--radius-panel);
+    background: var(--color-base);
+
+    @media (width < 936px) {
+      border-radius: 0;
+    }
+
+    /* Vista: i margini interni di ogni pagina; la variabile la usa anche la testata, che esce dai margini */
+    .page {
+      --page-padding: var(--space-5);
+      padding: var(--page-padding);
+
+      @media (width < 936px) {
+        --page-padding: var(--space-4);
+      }
+    }
+  }
+}

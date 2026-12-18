@@ -1,0 +1,14 @@
+/* Testata dei risultati: il titolo a sinistra e «Ordina per» a destra, che va a capo sugli schermi stretti */
+.search-results__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-5);
+
+  h1 {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}

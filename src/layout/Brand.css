@@ -1,0 +1,17 @@
+/* Marchio: il vinile verde e il nome in peso 900 */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  .bi {
+    color: var(--color-accent-text);
+  }
+}

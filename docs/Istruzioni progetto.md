@@ -140,34 +140,34 @@ Il testo nasce dal PDF del docente (W11-D5) e da tre trascrizioni della spiegazi
 
 **Base**
 
-- [ ] Rotte Home, Risultati di ricerca e Preferiti dentro un `Layout` con `<Outlet />`
-- [ ] Sidebar con i link a Home e Preferiti
-- [ ] Home con più sezioni di brani
-- [ ] Il form di ricerca porta su `/search?q=`
-- [ ] `SearchResults` legge `q` con `useSearchParams` e avvia `searchSongs`
-- [ ] Cuore che aggiunge e toglie un preferito
-- [ ] `likedSlice` salva il brano intero e la pagina Preferiti lo mostra
+- [x] Rotte Home, Risultati di ricerca e Preferiti dentro un `Layout` con `<Outlet />`
+- [x] Sidebar con i link a Home e Preferiti
+- [x] Home con più sezioni di brani
+- [x] Il form di ricerca porta su `/search?q=`
+- [x] `SearchResults` legge `q` con `useSearchParams` e avvia `searchSongs`
+- [x] Cuore che aggiunge e toglie un preferito
+- [x] `likedSlice` salva il brano intero e la pagina Preferiti lo mostra
 
 **Intermedia**
 
-- [ ] `loadState` in `preloadedState` e `saveState` in `store.subscribe` (voci `liked` e `recent`)
-- [ ] Badge col numero di preferiti
-- [ ] Ordinamento dei risultati
-- [ ] Messaggio «nessun brano trovato» in ricerca e pagina artista
-- [ ] Pagina 404
-- [ ] Sotto i 936 px barra in alto al posto della sidebar
+- [x] `loadState` in `preloadedState` e `saveState` in `store.subscribe` (voci `liked` e `recent`)
+- [x] Badge col numero di preferiti
+- [x] Ordinamento dei risultati
+- [x] Messaggio «nessun brano trovato» in ricerca e pagina artista
+- [x] Pagina 404
+- [x] Sotto i 936 px barra in alto al posto della sidebar
 
 **Avanzata**
 
-- [ ] Player con coda, Precedente/Successivo e passaggio automatico al brano dopo
-- [ ] Play/pausa, barra di avanzamento cliccabile, volume, ripeti
-- [ ] «Ascoltati di recente» con `extraReducers`
-- [ ] Pagina Artista con RTK Query
-- [ ] Almeno 3 test
+- [x] Player con coda, Precedente/Successivo e passaggio automatico al brano dopo
+- [x] Play/pausa, barra di avanzamento cliccabile, volume, ripeti
+- [x] «Ascoltati di recente» con `extraReducers`
+- [x] Pagina Artista con RTK Query
+- [x] Almeno 3 test
 
 **Extra**
 
-- [ ] Riproduzione casuale
-- [ ] Pagina Album
-- [ ] Tema chiaro/scuro con Context
+- [x] Riproduzione casuale
+- [x] Pagina Album
+- [x] Tema chiaro/scuro con Context
 - [x] TypeScript

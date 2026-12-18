@@ -1,10 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="it" data-bs-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>progetto-settimana-11</title>
+    <meta name="description" content="EpiTunesV.2: cerca brani, salvali nei preferiti e ascolta le anteprime." />
+    <title>EpiTunesV.2</title>
+    <!-- Tema salvato, messo prima di React: senza, la pagina nascerebbe scura e passerebbe al chiaro dopo un attimo -->
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.bsTheme = 'light'
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
